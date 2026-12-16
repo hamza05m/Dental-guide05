@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Гайд для ассистента стоматолога</title>
+<meta name="claude:search" content="Мини-приложение для Telegram: справочник ассистента стоматолога. Чек-листы подготовки кабинета и стерилизации, инструменты, четырёхручная работа, этапы приёмов, материалы, глоссарий и мини-тест. Тёмная и светлая тема.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#14202e;--mut:#5d6b7a;--ac:#0e9f8e;--ac2:#e3f6f3;--bd:#e1e7ee;--ok:#1a9a52;--bad:#d8453b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171e;--card:#1a232d;--tx:#e8eef4;--mut:#93a1b0;--ac:#2fc9b5;--ac2:#173a38;--bd:#2a3744}}
+:root[data-theme="dark"]{--bg:#11171e;--card:#1a232d;--tx:#e8eef4;--mut:#93a1b0;--ac:#2fc9b5;--ac2:#173a38;--bd:#2a3744}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:84px}
+header{padding:18px 16px 8px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.search{margin:10px 16px;display:block;width:calc(100% - 32px);padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:15px}
+main{padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--ac)}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--bd)}
+.chk:last-child{border:0}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--ac)}
+.chk.done span{text-decoration:line-through;color:var(--mut)}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.mut{color:var(--mut);font-size:13px}
+.btn{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;margin-top:8px}
+.btn.sec{background:var(--ac2);color:var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:14px}
+.opt.ok{border-color:var(--ok);background:rgba(26,154,82,.14)}.opt.bad{border-color:var(--bad);background:rgba(216,69,59,.14)}
+dt{font-weight:600}dd{margin:0 0 8px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font-size:11px}
+nav button b{display:block;font-size:19px;font-weight:400}nav button.on{color:var(--ac)}
+.warn{border-left:4px solid var(--bad)}
+</style>
+</head>
+<body>
+<header><h1>🦷 Гайд ассистента стоматолога</h1><p>Справочник, чек-листы и мини-тест. Справочная информация — ориентируйтесь на протоколы клиники и действующие СанПиН.</p></header>
+<input id="q" class="search" type="search" placeholder="Поиск по гайду…">
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var TABS=[["home","📋","Чек-листы"],["tools","🪥","Инструменты"],["work","🤝","Работа"],["mat","🧪","Материалы"],["gloss","📖","Термины"],["quiz","✅","Тест"]];
+var CHECKS={
+"Подготовка кабинета (утро)":["Включить оборудование, проверить установку, аспиратор, лампу","Проверить наличие расходников: перчатки, маски, салфетки, слюноотсосы, пластиковые стаканы","Выдать из стерильных упаковок наборы на день, проверить сроки и целостность упаковки","Подготовить карту пациента и снимки","Обработать поверхности в зоне контакта","Проверить аптечку и средства для экстренной помощи"],
+"Перед приёмом пациента":["Надеть СИЗ: маска, шапочка, очки/щиток, перчатки","Усадить пациента, надеть нагрудник и защитные очки","Вскрыть стерильный набор при пациенте","Подготовить материалы под план лечения","Проверить аспирацию и подачу воды в наконечниках"],
+"После приёма пациента":["Снять использованные перчатки, обработать руки","Собрать инструменты в ёмкость для дезинфекции","Утилизировать острые отходы в контейнер класса Б","Обработать поверхности и установку","Сменить барьерную защиту, промыть линии установки","Подготовить кабинет к следующему пациенту"],
+"Конец дня":["Завершить обработку инструментов и упаковать на стерилизацию","Провести генеральную уборку по графику","Заполнить журналы: стерилизации, уборки, кварцевания","Проверить остатки расходников, составить заявку","Выключить оборудование, закрыть воду и компрессор"]};
+var TOOLS=[
+["Диагностика","Зеркало, зонд, пинцет — базовый «набор для осмотра». Пародонтальный зонд — измерение глубины карманов."],
+["Терапия","Экскаватор, гладилка, штопфер, шпатель — работа с пломбировочными материалами. Матрицы, клинья, матрицедержатель."],
+["Эндодонтия","Файлы (ручные и машинные), питьевые иглы для ирригации, пины, спредеры, плагеры, апекслокатор, риббер-дам."],
+["Хирургия","Щипцы и элеваторы, кюретажная ложка, распатор, ранорасширитель, иглодержатель, ножницы, шовный материал."],
+["Ортопедия","Оттискные ложки, ретракционные нити, шпатели для замешивания, артикуляционная бумага, лицевая дуга."],
+["Гигиена","Скейлеры, кюреты, насадки ультразвука, полировочные щётки и чашечки, пасты."]];
+var WORK=[
+["Зоны работы (по циферблату, врач — правша)",["Зона врача — 7–12 ч","Зона ассистента — 2–4 ч","Статичная зона — 12–2 ч (размещение стола, оборудования)","Зона передачи — 4–7 ч (над грудью пациента)"]],
+["Четырёхручная работа",["Ассистент сидит на 10–15 см выше врача","Аспиратор держит в левой руке, правая свободна для подачи инструментов","Инструменты подаются в зоне передачи, ручкой к врачу","Сначала подготовка — потом подача: материал готов до запроса врача","Следите за обзором: свет и отсасывание не должны мешать врачу"]],
+["Общение с пациентом",["Приветствие, имя, сопровождение в кабинет","Объясняйте, что будет происходить, простыми словами","Не обсуждайте диагноз и план лечения за врача","Следите за самочувствием: бледность, потливость, жалобы","Давайте рекомендации после приёма строго по назначению врача"]]];
+var SAFE=["Мыть и обрабатывать руки до и после каждого пациента","Работать в перчатках, менять на каждого пациента","Использовать острые предметы осторожно, колпачки не надевать двумя руками","При уколе: выдавить кровь, промыть водой с мылом, обработать, сообщить руководителю, оформить акт","Все этапы обработки инструментов: дезинфекция → предстерилизационная очистка → стерилизация → хранение в упаковке","Режимы стерилизации — по инструкции аппарата и СанПиН клиники; сроки хранения указаны на упаковке"];
+var MAT=[
+["Пломбировочные","Композиты (светоотверждаемые), стеклоиономерные цементы, компомеры. Адгезив наносить по протоколу, светоотверждение по времени из инструкции."],
+["Оттискные","Альгинаты (быстро, для моделей), силиконы А и С (точные, для коронок), полиэфиры. Соблюдать пропорции и время замеса."],
+["Цементы","Стеклоиономерные, фосфатные, смоляные — для фиксации коронок и вкладок. Замешивать на стеклянной плите."],
+["Эндодонтические","Гипохлорит натрия (ирригация), ЭДТА, гуттаперча, силеры. Работа только в коффердаме и очках."],
+["Анестетики","Артикаин, лидокаин, мепивакаин с вазоконстриктором или без. Проверять срок и аллергоанамнез у врача."],
+["Гигиена","Фториды, герметики, профилактические пасты и гели для профгигиены."]];
+var GLOSS=[["Аспирация","Отсасывание слюны, воды, крови"],["Ирригация","Промывание каналов или полости антисептиком"],["Коффердам","Резиновый платок для изоляции зуба от слюны"],["Ретракция","Отведение десны для оттиска"],["Окклюзия","Смыкание зубов верхней и нижней челюстей"],["Депульпирование","Удаление нервной ткани из зуба"],["Кюретаж","Выскабливание патологических тканей"],["Герметизация фиссур","Закрытие бороздок на жевательных зубах"],["Профгигиена","Удаление зубных отложений и полировка"],["Апекс","Верхушка корня зуба"],["Пародонт","Ткани, окружающие зуб: десна, связка, кость"],["Стерилизация","Полное уничтожение микроорганизмов и спор"],["Дезинфекция","Уничтожение патогенов на поверхностях и инструментах"],["Артикуляция","Движения нижней челюсти"],["Вкладка","Непрямая реставрация, изготовленная вне полости рта"]];
+var QUIZ=[
+["Какой порядок обработки инструментов правильный?",["Дезинфекция → очистка → стерилизация → упаковка","Стерилизация → дезинфекция → очистка","Очистка → упаковка → стерилизация"],0],
+["Какую зону на циферблате обычно занимает ассистент при работе с врачом-правшой?",["7–12 ч","2–4 ч","12–2 ч"],1],
+["Куда утилизируют иглы и другие острые предметы?",["В обычную урну","В жёлтый пакет без контейнера","В специальный контейнер для острого"],2],
+["Что такое коффердам?",["Рентгеновский аппарат","Резиновый платок для изоляции зуба","Пломбировочный материал"],1],
+["Что делать при уколе иглой?",["Ничего, если не больно","Выдавить кровь, промыть, обработать, сообщить руководителю","Заклеить пластырем и продолжить работу"],1],
+["Сколько надо менять перчатки?",["На каждого пациента","Раз в день","Раз в смену"],0]];
+var S={tab:"home",q:"",qi:0,score:0,done:false,ans:null,chk:{}};
+try{S.chk=JSON.parse(localStorage.getItem("dag_chk")||"{}")}catch(e){}
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();var p=tg.themeParams||{};var r=document.documentElement;
+if(tg.colorScheme){r.setAttribute("data-theme",tg.colorScheme)}}catch(e){}}
+function save(){try{localStorage.setItem("dag_chk",JSON.stringify(S.chk))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hit(t){return !S.q||t.toLowerCase().indexOf(S.q)>-1}
+function card(t,body,cls){return '<div class="card '+(cls||"")+'"><h3>'+esc(t)+'</h3>'+body+'</div>'}
+function list(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'}
+function vHome(){var h="";Object.keys(CHECKS).forEach(function(k){var it=CHECKS[k];var n=0;
+var rows=it.map(function(t,i){var id=k+"|"+i;var d=!!S.chk[id];if(d)n++;return '<label class="chk'+(d?" done":"")+'"><input type="checkbox" data-id="'+esc(id)+'"'+(d?" checked":"")+'><span>'+esc(t)+'</span></label>'}).join("");
+if(!hit(k+it.join(" ")))return;
+h+=card(k,'<div class="bar"><i style="width:'+Math.round(n/it.length*100)+'%"></i></div><div class="mut">'+n+' из '+it.length+'</div>'+rows+'<button class="btn sec" data-reset="'+esc(k)+'">Сбросить</button>')});
+if(hit("безопасность стерилизация инфекционная"))h+=card("Инфекционная безопасность",list(SAFE),"warn");
+return h||'<p class="mut">Ничего не найдено</p>'}
+function vTools(){return TOOLS.filter(function(x){return hit(x.join(" "))}).map(function(x){return card(x[0],'<div>'+esc(x[1])+'</div>')}).join("")||'<p class="mut">Ничего не найдено</p>'}
+function vWork(){return WORK.filter(function(x){return hit(x[0]+x[1].join(" "))}).map(function(x){return card(x[0],list(x[1]))}).join("")||'<p class="mut">Ничего не найдено</p>'}
+function vMat(){return MAT.filter(function(x){return hit(x.join(" "))}).map(function(x){return card(x[0],'<div>'+esc(x[1])+'</div>')}).join("")||'<p class="mut">Ничего не найдено</p>'}
+function vGloss(){var a=GLOSS.filter(function(x){return hit(x.join(" "))});return a.length?card("Словарь терминов",'<dl>'+a.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>'):'<p class="mut">Ничего не найдено</p>'}
+function vQuiz(){if(S.done){return card("Результат: "+S.score+" из "+QUIZ.length,'<div>'+(S.score>=5?"Отлично! Вы хорошо ориентируетесь.":S.score>=3?"Неплохо, повторите разделы ещё раз.":"Стоит перечитать гайд и попробовать снова.")+'</div><button class="btn" data-restart="1">Пройти заново</button>')}
+var q=QUIZ[S.qi];var o=q[1].map(function(t,i){var c="opt";if(S.ans!==null){if(i===q[2])c+=" ok";else if(i===S.ans)c+=" bad"}return '<button class="'+c+'" data-opt="'+i+'">'+esc(t)+'</button>'}).join("");
+return card("Вопрос "+(S.qi+1)+" из "+QUIZ.length,'<p>'+esc(q[0])+'</p>'+o+(S.ans!==null?'<button class="btn" data-next="1">'+(S.qi===QUIZ.length-1?"Результат":"Дальше")+'</button>':""))}
+function render(){var v={home:vHome,tools:vTools,work:vWork,mat:vMat,gloss:vGloss,quiz:vQuiz}[S.tab]();
+document.getElementById("app").innerHTML=v;
+document.getElementById("nav").innerHTML=TABS.map(function(t){return '<button class="'+(t[0]===S.tab?"on":"")+'" data-tab="'+t[0]+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join("");
+document.getElementById("q").style.display=S.tab==="quiz"?"none":"block"}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-tab],[data-opt],[data-next],[data-restart],[data-reset]");if(!b)return;
+if(b.dataset.tab){S.tab=b.dataset.tab;window.scrollTo(0,0)}
+else if(b.dataset.opt!==undefined&&S.ans===null){S.ans=+b.dataset.opt;if(S.ans===QUIZ[S.qi][2])S.score++}
+else if(b.dataset.next){if(S.qi===QUIZ.length-1)S.done=true;else{S.qi++;S.ans=null}}
+else if(b.dataset.restart){S.qi=0;S.score=0;S.done=false;S.ans=null}
+else if(b.dataset.reset){var k=b.dataset.reset;CHECKS[k].forEach(function(_,i){delete S.chk[k+"|"+i]});save()}
+render()});
+document.addEventListener("change",function(e){var c=e.target;if(c.dataset&&c.dataset.id){if(c.checked)S.chk[c.dataset.id]=1;else delete S.chk[c.dataset.id];save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+document.getElementById("q").addEventListener("input",function(e){S.q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>

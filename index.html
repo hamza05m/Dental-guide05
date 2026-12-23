@@ -403,7 +403,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden)on();
 window.addEventListener("beforeprint",on);window.addEventListener("afterprint",off);
 })();
 </script>
-<script>(function(){var old=V.home;V.home=function(){return old()+'<button class="btn" onclick="open3D()">3D-анатомия челюсти</button><p class="mut" style="text-align:center">Dental Scope (автор Yoseph), модели BodyParts3D и Z-Anatomy, CC BY-SA. Нужен интернет.</p>'};render()})();
+<script>(function(){var old=V.home;V.home=function(){var b='<button class="btn" style="padding:20px;font-size:17px" onclick="open3D()">🦷 3D-анатомия челюсти</button>',h=old(),k='<div class="section-intro">';return h.indexOf(k)>-1?h.replace(k,b+k):b+h};render()})();
 var U3D="https://hamza05m.github.io/dental-scope/?lang=la";
 function open3D(){var d=document.createElement("div");d.id="v3d";d.style.cssText="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--bg2);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)";
 d.innerHTML='<div style="display:flex;gap:8px;padding:8px"><button class="chip" id="b3d">Назад</button><button class="chip" id="o3d">Открыть в браузере</button></div><p class="mut" style="padding:0 12px 6px">3D-анатомия: Dental Scope (Yoseph), BodyParts3D и Z-Anatomy, CC BY-SA. Нужен интернет.</p><iframe title="3D-анатомия" src="'+U3D+'" style="flex:1;width:100%;border:0"></iframe>';

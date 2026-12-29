@@ -518,19 +518,6 @@ window.addEventListener("beforeprint",on);window.addEventListener("afterprint",o
 var a=document.getElementById("app"),n=document.getElementById("nav");
 if(a)a.onclick=function(){};if(n)n.onclick=function(){};
 document.addEventListener("touchstart",function(){},{passive:true});
-var u=navigator.userAgent;if(!/iPhone|iPad|iPod/.test(u))return;
-var m=u.match(/OS (\d+[_\d]*) like/),t=window.Telegram&&window.Telegram.WebApp,log=[];
-var head="ТЕСТ v4 · iOS "+(m?m[1].replace(/_/g,"."):"?")+" · TG "+(t?t.platform+" "+t.version:"нет");
-var box=document.createElement("div");
-box.style.cssText="position:fixed;left:0;right:0;top:0;z-index:100000;pointer-events:none;background:rgba(0,0,0,.85);color:#7CFC00;font:11px/1.35 monospace;padding:4px 8px;white-space:pre-wrap";
-function show(x){if(x){log.push(x);if(log.length>5)log.shift()}box.textContent=head+"\n"+log.join("\n")}
-document.body.appendChild(box);show();
-function name(e){if(!e||!e.closest)return"?";var b=e.closest("[data-do],[data-jump],summary");if(b)return b.dataset.do?b.dataset.do+":"+(b.dataset.a||""):(b.dataset.jump||"summary");return e.tagName.toLowerCase()+" "+(e.getAttribute("class")||"")}
-function view(){try{return S.st.length?S.st[S.st.length-1].n:S.tab}catch(e){return"?"}}
-document.addEventListener("touchend",function(e){var c=e.changedTouches[0];show("касание "+name(e.target)+" y="+Math.round(c.clientY))},true);
-document.addEventListener("click",function(e){show("клик "+name(e.target));setTimeout(function(){show("экран: "+view())},60)},true);
-var st=window.scrollTo;window.scrollTo=function(){show("scrollTo из кода");return st.apply(window,arguments)};
-window.addEventListener("error",function(e){show("ОШИБКА: "+e.message+" стр."+e.lineno)});
 })();
 </script>
 <style>
@@ -677,5 +664,6 @@ document.addEventListener("click",function(e){var li=e.target.closest(".sxp li")
 if(li){li.classList.toggle("ok");var p=li.closest(".sxp");p.querySelector("em").textContent=p.querySelectorAll("li.ok").length+"/"+p.querySelectorAll("li").length}
 if(b)document.getElementById("sxg"+b.dataset.g).scrollIntoView({behavior:"smooth"})});
 new MutationObserver(run).observe(A,{childList:true,subtree:true});run()})();</script>
+<style>html body #app input[type=text],html body input[type=text]{font-size:16px!important}</style>
 </body>
 </html>
